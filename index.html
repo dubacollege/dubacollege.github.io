@@ -667,7 +667,7 @@ window.gcEvent=function(){try{if(window.goatcounter&&window.goatcounter.count)wi
 (function(){
   var B='https://dubacollege.goatcounter.com/counter/';
   function get(p){return fetch(B+p+'.json').then(function(r){return r.status===404?{count:'0'}:(r.ok?r.json():null);}).then(function(j){return j?parseInt(String(j.count).replace(/[^0-9]/g,''),10):null;}).catch(function(){return null;});}
-  Promise.all([get('TOTAL'),get('quiz-complete')]).then(function(v){
+  Promise.all([get('/'),get('quiz-complete')]).then(function(v){
     if(v[0]===null||isNaN(v[0])||v[0]<1)return;
     document.getElementById('gcV').textContent=v[0].toLocaleString('ar-SA');
     if(v[1]===null||isNaN(v[1])||v[1]<1)document.getElementById('gcQw').hidden=true;
